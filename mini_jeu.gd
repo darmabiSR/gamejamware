@@ -5,6 +5,8 @@ var en_cours = false
 var gagne = false
 var est_joueur_1 = true
 
+@export var couleur = Color(1,1,1) #une couleur qui représente le mini_jeu
+
 @abstract
 func get_phrase() -> String
 

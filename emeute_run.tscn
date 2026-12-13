@@ -137,6 +137,7 @@ animations = [{
 
 [node name="Node" type="Node" unique_id=426841503]
 script = ExtResource("1_n178x")
+couleur = Color(0.27450982, 0.27450982, 0.27450982, 1)
 
 [node name="ÉmeuteParis" type="Sprite2D" parent="." unique_id=1103503259]
 position = Vector2(9.536743e-07, 0)

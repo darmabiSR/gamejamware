@@ -68,6 +68,7 @@ radius = 7.615773
 
 [node name="golf" type="Node" unique_id=750180690]
 script = ExtResource("1_pssgv")
+couleur = Color(7.70092e-07, 0.7850602, 0.14190656, 1)
 
 [node name="racine" type="Node2D" parent="." unique_id=1971870469]
 texture_filter = 2

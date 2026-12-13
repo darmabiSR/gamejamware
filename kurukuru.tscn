@@ -116,6 +116,7 @@ height = 912.0
 
 [node name="kurukuru" type="Node" unique_id=669330341]
 script = ExtResource("1_1dox1")
+couleur = Color(0.44313726, 0.8156863, 0.80784315, 1)
 
 [node name="racine" type="Node2D" parent="." unique_id=354675689]
 texture_filter = 1
