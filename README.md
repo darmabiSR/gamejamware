@@ -24,6 +24,6 @@
 
 ##### Comment publier votre travail:
 
-* Me demander les droit sur le GitHub
-* Ne push que les .tscn, .gd et assets de votre mini jeu
+* Ajouter vos .tscn .gd et assets dans une branche et faire une pull request
+* Ou me demander
 
