@@ -2,6 +2,7 @@ extends CanvasModulate
 
 var mini_jeu : MiniJeu
 @export var scene_a_tester : PackedScene
+@export_range(1.0, 2.0, 0.05) var vitesse = 1.0
 
 @onready var vue = $SubViewportContainer/SubViewport
 
@@ -18,6 +19,7 @@ func debut():
 	mini_jeu.en_cours = true
 	mini_jeu.process_mode = Node.PROCESS_MODE_INHERIT
 	$AnimatedSprite2D.play("timer")
+	Engine.time_scale = vitesse
 
 
 func fin():
@@ -33,6 +35,7 @@ func fin():
 	var tween = create_tween()
 	tween.tween_property(self, "color", Color(1,1,1), 1.0)
 	tween.tween_callback(debut)
+	Engine.time_scale = 1.0
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
