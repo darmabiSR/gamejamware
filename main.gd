@@ -1,6 +1,7 @@
 extends Node2D
 
-const gradation_intensite_globale = [1.5, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.2, 2.4, 2.6, 2.8, 3.0, 3.5, 4.0, 5.0, 10.0, 10, 10, 10, 10, 10]
+const gradation_intensite_globale = [1.15, 1.4, 1.65, 2.0]
+const indices_intensites = [5, 15, 30, 50, INT32_MAX]
 
 var transition = false
 @export var vie = 3
@@ -10,6 +11,8 @@ var transition = false
 var en_cours = false
 var compte = 0
 var vitesse_transition = 1
+
+var intesite = 0
 
 var timer = 0
 
@@ -21,6 +24,7 @@ var timer = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	anim.play("dezoom")
+	Engine.time_scale = 1.0
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -51,6 +55,22 @@ func transition_score():
 		tween_unite.tween_interval(duree_clignatement / 2)
 		tween_dixaine.tween_interval(duree_clignatement / 2)
 
+func transition_acceleration():
+	#augmentation de la vitesse
+	if compte >= indices_intensites[intesite]:
+		Engine.time_scale = gradation_intensite_globale[intesite]
+		intesite += 1
+		texte_annonce.text = "plus vite !"
+		var tween = create_tween()
+		texte_annonce.position = Vector2(1000, -200)
+		texte_annonce.visible = true
+		texte_annonce.label_settings.font_color = Color(1, 0.3, 0.3)
+		tween.tween_property(texte_annonce, "position", Vector2(-1200,-200), 2.0)
+		tween.tween_property(texte_annonce, "visible", false, 0)
+		tween.tween_callback(transition_disk)
+	else :
+		transition_disk()
+		
 func transition_disk():
 	scenes.choisir_nouvelle_scene()
 	$transition/disk.self_modulate = scenes.current.couleur

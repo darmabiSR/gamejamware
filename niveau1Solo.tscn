@@ -220,7 +220,7 @@ tracks/3/keys = {
 "method": &"transition_score"
 }, {
 "args": [],
-"method": &"transition_disk"
+"method": &"transition_acceleration"
 }]
 }
 
